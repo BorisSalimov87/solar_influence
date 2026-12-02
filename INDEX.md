@@ -16,6 +16,9 @@
 - `src/build_specific_gec.py` — фильтр GEC: `load_hole_times()`, `filter_gec()`, `main()`.
 - `src/plot_gec.py` — график GEC, `main()`; пишет `cache/plot/gec.png`.
 - `checks/check.py` — проверка `data/gec-0km-2025-hours.csv`; только чтение.
+- `tool/doi2bib_mcp.py` — MCP-сервер `doi_to_bibtex`: DOI → BibTeX через doi2bib.org; режимы `--selftest`, `--doi`, stdio по умолчанию.
+- `check_hw3.py` — самопроверка MCP-сервера doi2bib без сети; `--online` добавляет живой запрос.
+- `REPORT_hw3.md` — отчёт HW3 только о созданном MCP-сервере (разделы 1, 2, 5–7 шаблона).
 - `METHOD.md` — методика HW2: юнит-тесты и проверка данных, записана до первого прогона.
 - `tests/` — юнит-тесты `load_hole_times`, `filter_gec`, `calc_gec_average.py` и договор о данных; только чтение `src/`, `data/`, `checks/`.
 - `results/` — прогоны, выводы «до»/«после», окружение, дерево подцелей и журнал попыток HW2.

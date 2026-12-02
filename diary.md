@@ -318,4 +318,26 @@ FAIL: 2 hole times missing in GEC.
   принятия HW2 выполнено. Статус «принята», коммит и метка `hw2` не ставились —
   ждут решения человека.
 
+## 2026-12-03 — HW3: MCP-сервер doi2bib
+- Запрос агенту:
+  Реализовать план `.kilo/plans/1796230040099-doi2bib-mcp-plan.md`: MCP-сервер
+  DOI → BibTeX через doi2bib.org, корневой `check_hw3.py`, `REPORT_hw3.md`.
+- Что сделал агент:
+  Создал задачу и 3 подзадачи. Написал `tool/doi2bib_mcp.py` на
+  `mcp.server.MCPServer` с инструментом `doi_to_bibtex`, режимами `--selftest` и
+  `--doi`; написал `check_hw3.py` со статическими проверками и MCP-сессией
+  официального `mcp.Client` (`mode="legacy"`), режимом `--online`; заполнил
+  `REPORT_hw3.md` по разделам 1, 2, 5–7 шаблона; обновил `INDEX.md`, `STATUS.md`.
+- Результат:
+  `tool/doi2bib_mcp.py`, `check_hw3.py`, `REPORT_hw3.md`; `data/`, `checks/`,
+  `src/`, `ontology.yaml`, `pyproject.toml`, `uv.lock`, `REPORT.md` не изменялись;
+  коммит и метка `hw3` не создавались.
+- Точка проверки:
+  `.venv/bin/python tool/doi2bib_mcp.py --selftest` → код 0;
+  `.venv/bin/python check_hw3.py` → `пройдено 12 из 12`, код 0;
+  `.venv/bin/python check_hw3.py --online` → `пройдено 14 из 14`, код 0,
+  BibTeX `@article{Shimeis_2012, ...}`;
+  `.venv/bin/python -m pytest tests -q` → код 0, `45 passed`.
+- Итог проверки: выполнено — сервер, проверка и отчёт готовы; приёмка, коммит и
+  метка `hw3` ждут решения человека.
 
